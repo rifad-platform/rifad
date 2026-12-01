@@ -942,7 +942,7 @@ const FAC = 'مستشفى النخيل التخصصي';
 const FIELD = ['paramedic', 'nurse', 'cleaner', 'patient'];
 
 // ---------------------------------------------------------------- الحفظ والمزامنة
-const KEY = 'rifad_v2_state';
+const KEY = 'rifad_state_2026_12_01_b'; // يتغيّر مع كل تغيير في بنية البيانات حتى لا تبقى بيانات قديمة محفوظة في المتصفح
 function save() { try { const o = JSON.parse(JSON.stringify(S)); store.set(KEY, JSON.stringify({s: o, seed})); } catch (e) {} }
 function load() { const r = store.get(KEY); if (!r) return false; try { const o = JSON.parse(r); Object.assign(S, o.s); seed = o.seed; return true; } catch (e) { return false; } }
 function forMe(e, role = ROUTE.role) { return e.to === 'all' || (Array.isArray(e.to) && e.to.includes(role)); }
